@@ -1,0 +1,35 @@
+version: 2
+
+models:
+  - name: stg_taxi_trips
+    description: "Cleans and prepares raw taxi trip data. Adds tip_percentage column."
+    columns:
+      - name: trip_id
+        description: "Unique identifier for each trip"
+        tests:
+          - unique
+          - not_null
+      - name: fare_amount
+        description: "Base fare charged for the trip in USD"
+        tests:
+          - not_null
+      - name: passenger_count
+        description: "Number of passengers in the trip"
+        tests:
+          - not_null
+      - name: tip_percentage
+        description: "Tip amount as a percentage of the fare amount"
+
+  - name: fct_taxi_summary
+    description: "Daily summary of taxi trips. Shows avg fare, tip and total trips per day."
+    columns:
+      - name: trip_date
+        description: "Date of the trips"
+      - name: total_trips
+        description: "Total number of trips that day"
+      - name: avg_fare
+        description: "Average fare amount for that day"
+      - name: avg_tip
+        description: "Average tip amount for that day"
+      - name: avg_tip_percentage
+        description: "Average tip percentage for that day"

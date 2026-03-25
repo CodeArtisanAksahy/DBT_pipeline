@@ -25,11 +25,14 @@ models:
     columns:
       - name: trip_date
         description: "Date of the trips"
+        tests:
+          - unique
+          - not_null
       - name: total_trips
         description: "Total number of trips that day"
+        tests:
+          - not_null
       - name: avg_fare
         description: "Average fare amount for that day"
-      - name: avg_tip
-        description: "Average tip amount for that day"
-      - name: avg_tip_percentage
-        description: "Average tip percentage for that day"
+        tests:
+          - not_null
